@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d6aa4cf21de449b692377cbe5a3e5983" Name="Diagram1">
+        <EntityTypeShape EntityType="PromoAgencyDBModel.Events" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PromoAgencyDBModel.EventTypes" Width="1.5" PointX="1.5" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PromoAgencyDBModel.Fines" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PromoAgencyDBModel.PromoterEvents" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PromoAgencyDBModel.Promoters" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PromoAgencyDBModel.Users" Width="1.5" PointX="3" PointY="11" IsExpanded="true" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_Events_EventTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_Fines_Events" ManuallyRouted="false" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_PromoterEvents_Events" ManuallyRouted="false" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_Fines_Promoters" ManuallyRouted="false" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_PromoterEvents_Promoters" ManuallyRouted="false" />
+        <AssociationConnector Association="PromoAgencyDBModel.FK_Users_Promoters" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

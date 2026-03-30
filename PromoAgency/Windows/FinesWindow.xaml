@@ -1,0 +1,48 @@
+﻿<Window x:Class="PromoAgency.Windows.FinesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PromoAgency.Windows"
+        mc:Ignorable="d"
+        Title="FinesWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верх -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="Посчитать сумму штрафов"
+                Grid.Column="0"
+                Margin="5"
+                Click="Sum_Click"/>
+
+            <TextBlock Text="(показывается в сообщении)"
+                   Grid.Column="2"
+                   VerticalAlignment="Center"
+                   Margin="5"/>
+        </Grid>
+
+        <!-- Таблица -->
+        <ListView Name="FinesLV" Grid.Row="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Акция"
+                                DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Сумма штрафа"
+                                DisplayMemberBinding="{Binding Amount}"/>
+                    <GridViewColumn Header="Описание"
+                                DisplayMemberBinding="{Binding Description}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>

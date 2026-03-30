@@ -1,0 +1,62 @@
+﻿<Window x:Class="PromoAgency.Windows.MyEventsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PromoAgency.Windows"
+        mc:Ignorable="d"
+        Title="MyEventsWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель фильтрации -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Поиск:"
+                   Grid.Column="0"
+                   VerticalAlignment="Center"
+                   Margin="5"/>
+
+            <TextBox Name="SearchTB"
+                 Grid.Column="1"
+                 Margin="5"
+                 TextChanged="SearchTB_TextChanged"/>
+
+            <TextBlock Text="Тип акции:"
+                   Grid.Column="3"
+                   VerticalAlignment="Center"
+                   Margin="5"/>
+
+            <ComboBox Name="FilterTypeCMB"
+                  Grid.Column="4"
+                  Margin="5"
+                  SelectionChanged="FilterTypeCMB_SelectionChanged"/>
+        </Grid>
+
+        <!-- Таблица -->
+        <ListView Name="EventsLV" Grid.Row="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Название"
+                                DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Место"
+                                DisplayMemberBinding="{Binding Location}"/>
+                    <GridViewColumn Header="Дата начала"
+                                DisplayMemberBinding="{Binding StartDate}"/>
+                    <GridViewColumn Header="Дата окончания"
+                                DisplayMemberBinding="{Binding EndDate}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>
